@@ -3,7 +3,7 @@
 
 The module is the basic building block in Verilog which works well for Design. However, for the testbench, a lot of effort is spent getting the environment properly initialized and synchronized, avoiding races between the design and the testbench, automating the generation of input stimuli, and reusing existing models and other infrastructure. System Verilog adds a new type of block called program block. It is declared using the program and endprogram keywords.
 
-**syntax**   
+**syntax**:   
 `program test (input, inout [16:1] addr);`  
 `initial ...`  
 `endprogram`  
