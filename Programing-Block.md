@@ -26,9 +26,9 @@ This Re-Active Region set consists of :
 
 
   Statements within program blocks that depend on changes in design signals are scheduled in the reactive region. By scheduling the active region before the reactive region, the race condition between the testbench and the design is avoided.
--> It does not allow always block. Only initial and methods are allowed, which are more controllable.
--> Each program can be explicitly exited by calling the $exit system task. Unlike $finish, which exits the simulation immediately, even if there are pending events.
--> Just like a module, program block has ports. One or more program blocks can be instantiated in a top-level netlist, and connected to the DUT.
+-> It does not allow always block. Only initial and methods are allowed, which are more controllable.  
+-> Each program can be explicitly exited by calling the $exit system task. Unlike $finish, which exits the simulation immediately, even if there are pending events.  
+-> Just like a module, program block has ports. One or more program blocks can be instantiated in a top-level netlist, and connected to the DUT.  
 
 The following example demonstrates the difference between the module-based testbench and the program-based testbench.
 ```
@@ -53,3 +53,7 @@ program TB_using_Program();
 endprogram
 
 ```
+**output**:
+
+![image](https://user-images.githubusercontent.com/113415458/195082728-56768907-44d9-4a84-8a63-4bcb4dc1c636.png)
+
