@@ -57,3 +57,7 @@ endprogram
 
 ![program](https://user-images.githubusercontent.com/113415458/195083005-ab118d91-d6c0-4fe3-a501-506ea96efee7.png)
 
+                fig. output for module and program block
+
+If we observe in the module it gives a value of 0, but in the program block, the value of a is 1 . Because it's already assigned a value as 1 in the re-active region.
+
