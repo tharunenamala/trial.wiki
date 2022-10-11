@@ -55,5 +55,5 @@ endprogram
 ```
 **output**:
 
-![image](https://user-images.githubusercontent.com/113415458/195082728-56768907-44d9-4a84-8a63-4bcb4dc1c636.png)
+![program](https://user-images.githubusercontent.com/113415458/195083005-ab118d91-d6c0-4fe3-a501-506ea96efee7.png)
 
