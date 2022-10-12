@@ -13,7 +13,7 @@ The module is the basic building block in Verilog which works well for Design. H
 `endprogram`  
 
 
-All items defined inside the program block will be performed in the reactive region because of the race-free interaction provided by the program construct. Initial blocks within program blocks are planned in the Reactive region, while non-blocking assignments within the module are scheduled in the Active region.
+All items defined inside the program block will be performed in the reactive region because of the race-free interaction provided by the program construct. Initial blocks within program blocks are planned in the Reactive region, while non-blocking assignments within the module are scheduled in the Active region and assign value in NBA Region .
 
 This Re-Active Region set consists of :
  
@@ -59,5 +59,5 @@ endprogram
 
                 fig. output for module and program block
 
-If we observe in the module it gives a value of 0, but in the program block, the value of a is 1 . Because it's already assigned a value as 1 in the re-active region.
+If we observe that in the module it gives a value of 0, but in the program block, the value of a is 1 . Because it's already assigned a value of 'a' in the active region.
 
