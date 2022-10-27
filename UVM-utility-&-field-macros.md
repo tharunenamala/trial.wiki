@@ -24,10 +24,97 @@ endmodule
 
 
 
-In UVM, To reduce coding overhead, the UVM library provides a set of macro declarations. These macros can be used to combine the definition of multiple things into one step (e.g., declare a field and a task, when both are required to exist at the same time). The utils macro is used primarily to register an object or component with the factory and is required for it to function correctly. It is required to be used inside every user-defined class that is derived from uvm_object which includes all types of sequence items and components.
+In UVM, To reduce coding overhead, the UVM library provides a set of macro declarations. These macros can be used to combine the definition of multiple things into one step (e.g., declare a field and a task, when both are required to exist at the same time). 
 
-It is also important to understand that different macro types are used in different contexts.
-1) Registration macros (uvm*utils*, *callbacks, constants, etc.) are typically used once and do not incur a performance penalty.
-2) Sequence macros (uvm_do*) typically expand in just a few lines and do not create any overhead, but for really fine grained sequence and item control, the underlying sequence functions may be used directly.
-3) Field utils macros (uvm_field_type) provide for a number of field types (int, enum,string, object, *aa*, *sarray*, *queue*, etc.), which are generic implementations for that particular field of a print(), compare(), pack(), unpack(), or record() function. Handcrafted implementations for these functions can be supplied instead of the generic code provided by the uvm_field_* macros by implementing the do_print(), do_compare(), do_pack(), do_unpack(), or do_record() functions respectively.
-4) The uvm_field_* macro implementations have a non-programmable execution order within the compare/copy/etc. methods, whereas the handcrafted implementations provide full control over this order via do_compare/do_copy/etc. methods
+UVM uses the concept of a factory, where all objects are registered with it so that it can return an object of the requested type when required. The utility macros help to register each object with the factory. It is required to be used inside every user-defined class that is derived from uvm_object which includes all types of sequence items and components.
+
+**Object Utility**   
+All classes derived directly from uvm_object or uvm_transaction require them to be registered using `uvm_object_utils macro. Note that it is mandatory for the new function to be explicitly defined for every class, and takes the name of the class instance as an argument.
+```
+class ABC extends uvm_object;
+// Register this user defined class with the factory
+`uvm_object_utils(ABC)
+  function new(string="ABC"); 
+    super.new(name);
+  endfunction
+endclass
+
+```
+
+
+**Component Utility**
+
+All classes derived directly or indirectly from uvm_component require them to be registered with the factory using `uvm_component_utils macro. Note that it is mandatory for the new function to be explicitly defined for every class derived directly or indirectly from uvm_component and takes the name of the class instance and a handle to the parent class where this object is instantiated.
+
+
+```
+class DEF extends uvm_component;
+// Class derived from uvm_component, register with factory
+
+`uvm_component_utils(DEF)
+
+ function new(string="DEF",uvm_component parent=null);
+  super.new(name,parent);
+ endfunction 
+endclass
+
+```
+
+Creation of class object
+It is recommended that all class objects are created by calling the type_id::create() method which is already defined using the macro `m_uvm_object_create_func. This makes any child class object to be created and returned using factory mechanism and promotes testbench flexibility and reusability.  
+
+```
+class ABC extends uvm_object;  
+`uvm_object_utils(ABC)  
+functionnew(string name ="ABC");  
+super.new(name);  
+endfunction  
+endclass  
+class base_test extends uvm_test;  
+`uvm_component_utils(base_test)  
+
+function new(string name ="base_test",uvm_component parent=null);  
+super.new(name,parent);   
+endfunction  
+virtual function voidbuild_phase(uvm_phase phase);  
+// An object of class "ABC" is instantiated in UVM by calling// its "create()"    
+function which has been defined using a macroas shown above  
+ABC abc=ABC::type_id::create("abc_inst");  
+endfunction  
+endclass  
+
+```
+
+
+
+
+
+
+## Field macros  
+
+
+
+`uvm_field_* macros that were used between *_begin and *_end utility macros are basically called field macros since they operate on class properties and provide automatic implementations of core methods like copy, compare and print. This helps the user save some time from implementing custom do_copy, do_compare and do_print functions for each and every class. However, since these macros are expanded into general code, they may impact simulation performance and are generally not recommended.
+
+UVM_ALL_ON | Set all operations on (default)  
+UVM_DEFAULT | Use the default flag settings  
+UVM_NOCOPY | Do not copy this field  
+UVM_NOCOMPARE | Do not compare this field  
+UVM_NOPRINT | Do not print this field  
+UVM_NODEFPRINT | Do not print the field if it is the same as its  
+UVM_NOPACK | Do not pack or unpack this field  
+UVM_PHYSICAL | Treat as a physical field. Use physical setting in policy class for this field  
+UVM_ABSTRACT | Treat as an abstract field. Use the abstract setting in the policy class for this field  
+UVM_READONLY | Do not allow the setting of this field from the set_*_local methods  
+
+
+Along with control on operations, `uvm_field_* macros also provide some control on the radix of the given variable which can take the following values. This value can be used with the operational flags listed in the table above. UVM_HEX is the default radix if none is specified.
+
+UVM_BIN | Print/record the field in binary (base-2)  
+UVM_DEC | Print/record the field in decimal (base-10)  
+UVM_UNSIGNED | Print/record the field in unsigned decimal (base-10)  
+UVM_OCT | Print/record the field in octal (base-8)  
+UVM_HEX | Print/record the field in hexadecimal (base-16)  
+UVM_STRING | Print/record the field in string format  
+UVM_TIME | Print/record the field in time format  
+
