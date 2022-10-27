@@ -1,5 +1,6 @@
 # UVM Utility & field macros  
 
+# macros  
 
 The term ‘macro’ refers to the substitution of a line or a few lines of text code. The directive “define” creates a macro for substitution code. Once the macro is defined, it can be used anywhere in a compilation unit scope, wherever required.
 It can be called by the (`) character followed by the macro name. A macro can be defined with arguments. Arguments are useful to customize the macro to use widely, like a function task. Such macro arguments can be defined with default values so that if a DV engineer won’t pass any specific value, the macro substitutes the default value.
@@ -90,31 +91,71 @@ endclass
 
 
 
-## Field macros  
+## Field macros
+  
+`uvm_field_* macros that were used between *_begin and *_end utility macros are basically called field macros since they operate on class properties and provide automatic implementations of core methods like copy, compare and print. This helps the user save some time from implementing custom do_copy, do_compare and do_print functions for each and every class. However, since these macros are expanded into general code, it may impact simulation performance and are generally not recommended.
+
+**Usage Example** 
+
+``` 
+class ABC extends uvm_object;  
+   randbit[15:0] m_addr;  
+   randbit[15:0] m_data;  
+`uvm_object_utils_begin(ABC)  
+  `uvm_field_int(m_addr,UVM_DEAFULT)  
+  `  uvm_field_int(m_data,UVM_DEAFULT)  
+`uvm_object_utils_end
+function new(string name="ABC");
+ super.new(name);
+ endfunction
+endclass
+
+```
+
+The `uvm_field_*`corresponding to the data type of each variable should be used. For example, variables of type int, bit, byte should use `uvm_field_int, while variables of type string should use uvm_field_string and so on. The macro accepts atleast two arguments: ARG and FLAG.
 
 
 
-`uvm_field_* macros that were used between *_begin and *_end utility macros are basically called field macros since they operate on class properties and provide automatic implementations of core methods like copy, compare and print. This helps the user save some time from implementing custom do_copy, do_compare and do_print functions for each and every class. However, since these macros are expanded into general code, they may impact simulation performance and are generally not recommended.
 
-UVM_ALL_ON | Set all operations on (default)  
-UVM_DEFAULT | Use the default flag settings  
-UVM_NOCOPY | Do not copy this field  
-UVM_NOCOMPARE | Do not compare this field  
-UVM_NOPRINT | Do not print this field  
-UVM_NODEFPRINT | Do not print the field if it is the same as its  
-UVM_NOPACK | Do not pack or unpack this field  
-UVM_PHYSICAL | Treat as a physical field. Use physical setting in policy class for this field  
-UVM_ABSTRACT | Treat as an abstract field. Use the abstract setting in the policy class for this field  
-UVM_READONLY | Do not allow the setting of this field from the set_*_local methods  
+|Argument | Description|
+|-- | --|
+|ARG | Name of the variable, whose type should be appropriate for the macro that is used|
+|FLAG | When set to something other than UVM_DEFAULT or UVM_ALL_ON, it specifies which data method implementations will not be included. For example, if FLAG is set to NO_COPY, everything else will be implemented for the variable except copy.|
+
+The field FLAG can take the following values and multiple values can be OR'ed together. A combination of these flags determine the kind of operations that are allowed to be done on the given variable.
+
+
+
+|Flag | Description|
+-- | --
+|UVM_ALL_ON | All operations are turned on|
+|UVM_DEFAULT | Enables all operations and equivalent to UVM_ALL_ON|
+|UVM_NOCOPY | Do not copy the given variable|
+|UVM_NOCOMPARE | Do not compare the given variable|
+|UVM_NOPRINT | Do not print the given variable|
+|UVM_NOPACK | Do not pack or unpack the given variable|
+|UVM_REFERENCE | Operate only on handles, i.e. for object types, do not do deep copy, etc|
+
 
 
 Along with control on operations, `uvm_field_* macros also provide some control on the radix of the given variable which can take the following values. This value can be used with the operational flags listed in the table above. UVM_HEX is the default radix if none is specified.
 
-UVM_BIN | Print/record the field in binary (base-2)  
-UVM_DEC | Print/record the field in decimal (base-10)  
-UVM_UNSIGNED | Print/record the field in unsigned decimal (base-10)  
-UVM_OCT | Print/record the field in octal (base-8)  
-UVM_HEX | Print/record the field in hexadecimal (base-16)  
-UVM_STRING | Print/record the field in string format  
-UVM_TIME | Print/record the field in time format  
+
+
+
+|Radix | Description|
+-- | --
+|UVM_BIN | Print/record the given variable in binary format|
+|UVM_DEC | Print/record the given variable in decimal format|
+|UVM_HEX | Print/record the given variable in hexadecimal format|
+|UVM_OCT | Print/record the given variable in octal format|
+|UVM_STRING | Print/record the given variable in string format|
+|UVM_TIME | Print/record the given variable in time format|
+
+
+
+
+
+
+
 
