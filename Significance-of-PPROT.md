@@ -1,0 +1,13 @@
+### Significance of PPROT   
+
+* Slave has registers and locations but nobody can access all the locations, we can decide who could have permission to access.  
+
+* slave is like a lock, the Master needs to give a correct key to the slave to access or overwrite those particular locations. so if we are trying to access a secured location, we need to be clear about the secure transfer. This makes particular locations protected.
+
+* If we transfer from one location to a slave, If that address is secure then the master cannot have access then it gives Slave Error. 
+
+
+
+
+
+
