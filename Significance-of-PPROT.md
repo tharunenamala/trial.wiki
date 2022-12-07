@@ -6,8 +6,9 @@
 
 * If we transfer from one location to a slave, If that address is secure then the master cannot have access then it gives Slave Error. 
 
+* When the CPU decides to read or write data from Slave then that command reaches the Bridge using AXI protocol and from bridge, it will reach the slave using APB protocol.
 
-
+* 
 
 
 
