@@ -29,6 +29,8 @@ The following example shows a five-beat 16-bit-sized transaction starting at add
 * If the transaction were aligned to a start address of 0x00, the result would be a five-beat burst with a width of two bytes giving a maximum data transfer of 10 bytes. In this example, the first transfer starts at an unaligned address of 0x03 and contains one byte. All the following transfers in the burst are aligned with the bus width and are composed of two bytes each.
 The AXI protocol does not require the slave to take special action based on any alignment information from the master.
 
+From the example and the content, we could say that the main purpose of the unaligned transfer is that here we just fill data in the required locations using the Strobe signal so that no allocation is wasted. as we mentioned it will be as usual from the next byte.
+
 
 
 
