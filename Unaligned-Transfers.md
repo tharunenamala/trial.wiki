@@ -4,8 +4,9 @@
 AXI supports unaligned transfers. For any burst that is made up of data transfers wider than one byte, the first bytes
 accessed might be unaligned with the natural address boundary. For example, a 32-bit data packet that starts at a
 byte address of 0x1002 is not aligned with the natural 32-bit address boundary.
+
 A master can:
-* use the low-order address lines to signal an unaligned start address
+* use the low-order address lines to signal an unaligned start address.
 * provide an aligned address and use the byte lane strobes to signal the unaligned start address.
 * The information on the low-order address lines must be consistent with the information on the byte lane strobes.
 * The slave is not required to take special action based on any alignment information from the master.
